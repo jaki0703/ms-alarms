@@ -1,0 +1,476 @@
+deployments:
+  atni-usa:
+    name: ATNI USA
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: atni-usa-prometheus
+      url: http://localhost:9100/mcp/atni-usa
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  atni-usa-bm:
+    name: ATNI USA BM
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: atni-usa-bm-prometheus
+      url: http://localhost:9100/mcp/atni-usa-bm
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  beeline-uzbekistan:
+    name: Beeline Uzbekistan
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: beeline-uzbekistan-prometheus
+      url: http://localhost:9100/mcp/beeline-uzbekistan
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  btl:
+    name: BTL Belize
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: btl-prometheus
+      url: http://localhost:9100/mcp/btl
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  cosmote-gr:
+    name: Cosmote Greece
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: cosmote-gr-prometheus
+      url: http://localhost:9100/mcp/cosmote-gr
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  entel-bo:
+    name: Entel Bolivia
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: entel-bo-prometheus
+      url: http://localhost:9100/mcp/entel-bo
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  entel-pe:
+    name: Entel Peru
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: entel-pe-prometheus
+      url: http://localhost:9100/mcp/entel-pe
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  ethio:
+    name: Ethio Telecom
+    region: emea
+    project: top6
+    mcp_servers:
+    - name: ethio-prometheus
+      url: http://localhost:9100/mcp/ethio
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  expresso-senegal:
+    name: Expresso Senegal
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: expresso-senegal-prometheus
+      url: http://localhost:9100/mcp/expresso-senegal
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  free-senegal:
+    name: Free Senegal
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: free-senegal-prometheus
+      url: http://localhost:9100/mcp/free-senegal
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  indosat:
+    name: IOH Indonesia
+    region: apac
+    project: top6
+    mcp_servers:
+    - name: indosat-a2px
+      url: http://localhost:9000/mcp/indosat/a2px
+      auth_env: INDOSAT_A2PX_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+    - name: indosat-prometheus
+      url: http://localhost:9100/mcp/indosat
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  iristel-ca:
+    name: Iristel Canada
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: iristel-ca-prometheus
+      url: http://localhost:9100/mcp/iristel-ca
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  korek:
+    name: Korek Iraq
+    region: emea
+    project: top6
+    mcp_servers:
+    - name: korek-prometheus
+      url: http://localhost:9100/mcp/korek
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  libyana:
+    name: Libyana Libya
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: libyana-prometheus
+      url: http://localhost:9100/mcp/libyana
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  mauritius-telecom:
+    name: Mauritius Telecom
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: mauritius-telecom-prometheus
+      url: http://localhost:9100/mcp/mauritius-telecom
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  movilnet:
+    name: Movilnet Venezuela
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: movilnet-prometheus
+      url: http://localhost:9100/mcp/movilnet
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  mtn-benin:
+    name: MTN Benin
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: mtn-benin-prometheus
+      url: http://localhost:9100/mcp/mtn-benin
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  mtn-hub:
+    name: MTN Hub
+    region: emea
+    project: top6
+    mcp_servers:
+    - name: mtn-hub-prometheus
+      url: http://localhost:9100/mcp/mtn-hub
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  mtn-uk:
+    name: MTN UK
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: mtn-uk-prometheus
+      url: http://localhost:9100/mcp/mtn-uk
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  ooredoo-algeria:
+    name: Ooredoo Algeria
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: ooredoo-algeria-prometheus
+      url: http://localhost:9100/mcp/ooredoo-algeria
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  openserve-sa:
+    name: Openserve SA
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: openserve-sa-prometheus
+      url: http://localhost:9100/mcp/openserve-sa
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  orange-cameroon:
+    name: Orange Cameroon
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: orange-cameroon-prometheus
+      url: http://localhost:9100/mcp/orange-cameroon
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  orange-cameroon-mkp:
+    name: Orange Cameroon MKP
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: cm-orange-mkp-grafana
+      type: grafana
+      url: https://cm-orange-mkp-grafana.ib-inet.com
+      auth_env: ORANGE_CAMEROON_MKP_GRAFANA_TOKEN
+      tools:
+      - get_firing_alerts
+    - name: orange-cameroon-mkp-prometheus
+      url: http://localhost:9100/mcp/orange-cameroon-mkp
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  orange-cameroon-ndg:
+    name: Orange Cameroon NDG
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: orange-cameroon-ndg-prometheus
+      url: http://localhost:9100/mcp/orange-cameroon-ndg
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  orange-drc:
+    name: Orange DRC
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: cd-orange-grafana
+      type: grafana
+      url: https://cd-orange-grafana.ib-inet.com
+      auth_env: ORANGE_DRC_GRAFANA_TOKEN
+      tools:
+      - get_firing_alerts
+    - name: orange-drc-prometheus
+      url: http://localhost:9100/mcp/orange-drc
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  orange-gw:
+    name: Orange Guinea-Bissau
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: orange-gw-prometheus
+      url: http://localhost:9100/mcp/orange-gw
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  orange-morocco:
+    name: Orange Morocco
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: ma-orange-grafana
+      type: grafana
+      url: https://ma-orange-grafana.ib-inet.com
+      auth_env: ORANGE_MOROCCO_GRAFANA_TOKEN
+      tools:
+      - get_firing_alerts
+    - name: orange-morocco-prometheus
+      url: http://localhost:9100/mcp/orange-morocco
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  p4-ny2-uw:
+    name: P4 NY2 UW
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: p4-ny2-uw-prometheus
+      url: http://localhost:9100/mcp/p4-ny2-uw
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  personal-arg:
+    name: Personal Argentina
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: personal-arg-prometheus
+      url: http://localhost:9100/mcp/personal-arg
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  personal-paraguay:
+    name: Personal Paraguay
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: personal-paraguay-prometheus
+      url: http://localhost:9100/mcp/personal-paraguay
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  personal-paraguay-cde:
+    name: Personal Paraguay CDE
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: personal-paraguay-cde-prometheus
+      url: http://localhost:9100/mcp/personal-paraguay-cde
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  rain:
+    name: Rain South Africa
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: rain-prometheus
+      url: http://localhost:9100/mcp/rain
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  robi:
+    name: Robi Bangladesh
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: robi-prometheus
+      url: http://localhost:9100/mcp/robi
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  smart-cambodia:
+    name: Smart Cambodia
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: smart-cambodia-prometheus
+      url: http://localhost:9100/mcp/smart-cambodia
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  smart-ph:
+    name: Smart Philippines
+    region: apac
+    project: top6
+    mcp_servers:
+    - name: smart-ph-grafana
+      type: grafana
+      url: https://ph-smart-grafana.ib-inet.com
+      auth_env: SMART_PH_GRAFANA_TOKEN
+      tools:
+      - get_firing_alerts
+    - name: smart-ph-prometheus
+      url: http://localhost:9100/mcp/smart-ph
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  smart-ph-mkt:
+    name: Smart PH Makati
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: smart-ph-mkt-prometheus
+      url: http://localhost:9100/mcp/smart-ph-mkt
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  telecom-armenia:
+    name: Telecom Armenia
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: telecom-armenia-prometheus
+      url: http://localhost:9100/mcp/telecom-armenia
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  telefonica-elsalvador:
+    name: Telefonica El Salvador
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: telefonica-elsalvador-prometheus
+      url: http://localhost:9100/mcp/telefonica-elsalvador
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  teletalk:
+    name: TeleTalk Bangladesh
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: teletalk-prometheus
+      url: http://localhost:9100/mcp/teletalk
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  tuntel:
+    name: Tunisia Tuntel
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: tuntel-prometheus
+      url: http://localhost:9100/mcp/tuntel
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  unn-brunei:
+    name: UNN Brunei
+    region: apac
+    project: tier3
+    mcp_servers:
+    - name: unn-brunei-grafana
+      type: grafana
+      url: https://bn-unn-grafana.ib-inet.com
+      auth_env: UNN_BRUNEI_GRAFANA_TOKEN
+      tools:
+      - get_firing_alerts
+    - name: unn-brunei-prometheus
+      url: http://localhost:9100/mcp/unn-brunei
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  vodafone-qatar:
+    name: Vodafone Qatar
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: vodafone-qatar-prometheus
+      url: http://localhost:9100/mcp/vodafone-qatar
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  wom-chile:
+    name: WOM Chile
+    region: amer
+    project: tier3
+    mcp_servers:
+    - name: wom-chile-prometheus
+      url: http://localhost:9100/mcp/wom-chile
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts
+  yettel-bulgaria:
+    name: Yettel Bulgaria
+    region: emea
+    project: tier3
+    mcp_servers:
+    - name: yettel-bulgaria-prometheus
+      url: http://localhost:9100/mcp/yettel-bulgaria
+      auth_env: PROM_MCP_TOKEN
+      tools:
+      - get_firing_alerts

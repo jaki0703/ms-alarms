@@ -1,0 +1,171 @@
+# 17 MS-team alarms from
+# https://confluence.infobip.com/spaces/MS/pages/803513726/Opsgenie+alarms
+#
+# Each alarm has:
+#   id           : snake_case identifier used as alarm_id in the webapp
+#   name         : human-readable
+#   severity     : low | high | critical
+#   promql       : PromQL template; {{location_re}} = regex matching the deployment's location values
+#   threshold    : optional — surfaced as `metric.threshold` in the payload
+#   enabled      : if false, the MCP server skips this alarm. Default: true
+#   notes        : free-text documenting validation status / known caveats
+#
+# Templates were derived from the metric names actually exposed by
+# https://ndi-prometheus.ib-inet.com (verified via /api/v1/label/__name__/values).
+# Some are best-effort and need real-world tuning — those are marked enabled: false
+# until the on-call team confirms the right metric/threshold.
+
+alarms:
+  # --- IPP ---
+  - id: new_system_id_appeared
+    name: New System ID appeared
+    severity: high
+    enabled: true
+    promql: |
+      ( sgate_ibasmpp_systemid_up{location=~"{{location_re}}"} == 1 )
+        unless
+      ( sgate_ibasmpp_systemid_up{location=~"{{location_re}}"} offset 5m == 1 )
+    notes: |
+      Compares current `up` system_ids vs 5 min ago. New rows = newly appeared.
+
+  - id: system_id_disappeared
+    name: System ID disappeared
+    severity: high
+    enabled: true
+    promql: |
+      ( sgate_ibasmpp_systemid_up{location=~"{{location_re}}"} offset 5m == 1 )
+        unless
+      ( sgate_ibasmpp_systemid_up{location=~"{{location_re}}"} == 1 )
+
+  # --- SBDX / sGate ---
+  - id: blocked_senders_still_sending_traffic
+    name: Blocked senders still sending traffic
+    severity: high
+    enabled: true
+    promql: |
+      ( pg_blocked_flooding_senders_still_sending_traffic_sent_count_after_block{location=~"{{location_re}}"} > 0 )
+        or
+      ( pg_blocked_fraud_senders_still_sending_traffic_sent_count_after_block{location=~"{{location_re}}"} > 0 )
+
+  - id: postgres_vs_sync_senders_diff
+    name: Postgres Senders and Sync Senders difference
+    severity: high
+    enabled: false
+    promql: |
+      # TODO: confirm the right counters. `pg_sbdx_sender_sync_last_updated_at` is a
+      # timestamp, not a count. Disabled until the rule definition is recovered.
+      vector(0)
+    notes: Disabled — needs the actual postgres-sender vs sync-sender count metrics.
+
+  - id: simbox_sbdx_blocklist_out_of_sync
+    name: SIMBOX senders SBDX vs Blocklist API mismatch
+    severity: high
+    enabled: false
+    promql: |
+      # TODO: blocklist API counts aren't in Prometheus. Likely needs a side-car export.
+      vector(0)
+    notes: Disabled — blocklist API count is not exposed in Prometheus.
+
+  - id: sender_unknown_subscriber_type
+    name: Sender with UNKNOWN subscriber type detected
+    severity: high
+    enabled: true
+    promql: |
+      pg_sbdx_subscriber_type_sender_count{subscriber_type="unknown", location=~"{{location_re}}"} > 0
+
+  - id: sender_unknown_network
+    name: Senders with UNKNOWN network detected
+    severity: high
+    enabled: false
+    promql: |
+      # No matching label `network=unknown` confirmed yet. Disabled.
+      vector(0)
+    notes: Disabled — network label values not yet confirmed.
+
+  - id: too_many_blocked_messages_1m
+    name: Too many blocked messages in last 1 minute
+    severity: high
+    enabled: true
+    threshold: 1000
+    promql: |
+      sum by (location) (
+        increase(anam_protect_gasp_inbound_mt_fsm_blocked{location=~"{{location_re}}"}[1m])
+      ) > 1000
+
+  # --- NDI + MS common ---
+  - id: ibasmpp_no_traffic
+    name: IBASMPP — no traffic
+    severity: high
+    enabled: true
+    promql: |
+      sum by (location) (
+        rate(sgate_ibasmpp_inbound_messages_total{location=~"{{location_re}}"}[5m])
+      ) == 0
+
+  - id: ibas_no_traffic
+    name: IBAS — no traffic
+    severity: high
+    enabled: true
+    promql: |
+      sum by (location) (
+        rate(sgate_ibas_messages_inbound_total{location=~"{{location_re}}"}[5m])
+      ) == 0
+
+  - id: ibmon_ibin_no_traffic
+    name: IBMON / IBIN — no traffic
+    severity: high
+    enabled: true
+    promql: |
+      ( sum by (location) (rate(sgate_ibmon_inbound_messages_total{location=~"{{location_re}}"}[5m])) == 0 )
+        or
+      ( sum by (location) (rate(sgate_ibin_msus_total{location=~"{{location_re}}"}[5m])) == 0 )
+
+  - id: ibmon_anticheck_traffic
+    name: IBMON ANTICHECK — traffic detected on deployment
+    severity: high
+    enabled: false
+    promql: |
+      # No anticheck-named metric found; closest are *_bypass_total. Confirm.
+      vector(0)
+    notes: Disabled — `anticheck` metric not yet identified.
+
+  - id: ibmon_blocked_messages_spike
+    name: IBMON — increase in blocked messages
+    severity: high
+    enabled: true
+    promql: |
+      ( sum by (location) (rate(sgate_ibmon_block_rule_messages_total{location=~"{{location_re}}"}[5m])) )
+        >
+      ( 1.5 * sum by (location) (rate(sgate_ibmon_block_rule_messages_total{location=~"{{location_re}}"}[1h])) )
+
+  - id: ibmon_no_traffic_deployment
+    name: IBMON — no traffic on deployment
+    severity: high
+    enabled: true
+    promql: |
+      absent(sgate_ibmon_inbound_messages_total{location=~"{{location_re}}"})
+
+  - id: sgate_no_traffic_1h
+    name: sGate — no traffic in the last 1h
+    severity: high
+    enabled: true
+    promql: |
+      sum by (location) (
+        increase(sgate_ibas_messages_inbound_total{location=~"{{location_re}}"}[1h])
+      ) == 0
+
+  - id: vpn_alert
+    name: VPN tunnel down
+    severity: critical
+    enabled: false
+    promql: |
+      # No `vpn` metric in this Prometheus. Likely scraped from another exporter.
+      vector(0)
+    notes: Disabled — VPN metric not found in this Prometheus.
+
+  - id: kibana_down
+    name: Kibana — service is down
+    severity: high
+    enabled: true
+    promql: |
+      up{job=~".*kibana.*", location=~"{{location_re}}"} == 0

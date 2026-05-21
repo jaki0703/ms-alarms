@@ -1,0 +1,49 @@
+services:
+  db:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: ms
+      POSTGRES_PASSWORD: ms
+      POSTGRES_DB: ms_alarms
+    volumes:
+      - db_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ms -d ms_alarms"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  mock-mcp:
+    build: ./mock-mcp
+    ports:
+      - "9000:9000"
+    profiles: ["mock"]
+
+  api:
+    build: ./api
+    env_file:
+      - .env
+    environment:
+      DATABASE_URL: postgresql+psycopg://ms:ms@db:5432/ms_alarms
+      DEPLOYMENTS_FILE: /app/app/deployments.yaml
+    depends_on:
+      db:
+        condition: service_healthy
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./api/app/deployments.yaml:/app/app/deployments.yaml:ro
+
+  web:
+    build: ./web
+    environment:
+      VITE_API_BASE: http://localhost:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - api
+
+volumes:
+  db_data: {}
